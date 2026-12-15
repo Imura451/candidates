@@ -583,7 +583,8 @@ function main() {
     const rPdf = path.join(ASSET_DIR, 'resumes', slug + '.pdf.bin');
     view.resume = null;
     if (status !== ST_CLOSED && fs.existsSync(rPages) && fs.existsSync(rPdf)) {
-      const v = Math.max(fs.statSync(rPages).size, 1) + '-' + fs.statSync(rPdf).size;
+      /* 中身が変わったら URL も変える（パスワードを変えたとき、古いファイルが表示されないように） */
+      const v = require('crypto').createHash('md5').update(fs.readFileSync(rPages)).update(fs.readFileSync(rPdf)).digest('hex').slice(0, 8);
       fs.copyFileSync(rPages, path.join(OUT_DIR, slug + '-r.bin'));
       fs.copyFileSync(rPdf, path.join(OUT_DIR, slug + '-rp.bin'));
       written.add(slug + '-r.bin'); written.add(slug + '-rp.bin');
