@@ -82,6 +82,21 @@ h2 small{font-weight:normal; color:var(--gray); font-size:12px; letter-spacing:0
 .ask .alt{margin-top:10px}
 .ask .alt a{color:var(--red)}
 
+/* ---------- 履歴書（鍵つき） ---------- */
+.rlead{margin:0; font-size:14px}
+.rform{margin-top:14px}
+.rform label{display:block; font-size:13px; font-weight:bold; margin-bottom:6px}
+.rrow{display:flex; gap:8px}
+.rrow input{flex:1; min-width:0; font:inherit; font-size:16px; padding:11px 12px; border:1px solid #BDBDBD; border-radius:4px; letter-spacing:.08em}
+.rrow input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:var(--red)}
+.rrow button,.rsave{font:inherit; font-weight:bold; font-size:15px; background:var(--red); color:#fff; border:0; border-radius:4px; padding:11px 16px; cursor:pointer; white-space:nowrap}
+.rrow button:disabled,.rsave:disabled{opacity:.6; cursor:wait}
+.rmsg{margin:8px 0 0; font-size:13px; color:var(--gray); min-height:1em}
+.rmsg:empty{display:none}
+.rmsg.bad{color:var(--red); font-weight:bold}
+.rtools{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:12px 0 0; font-size:12.5px; color:var(--gray)}
+.rpages img{display:block; width:100%; height:auto; margin-top:12px; border:1px solid var(--line); box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
 /* ---------- ご紹介終了の画面（404） ---------- */
 .gone{padding:40px 0 24px; border-bottom:0}
 .gone h1{margin:0; font-size:23px; line-height:1.45; letter-spacing:.01em; border-left:5px solid var(--red); padding-left:12px}
@@ -107,6 +122,9 @@ footer .print-only{word-break:break-all}
   .wrap{max-width:none; padding:0}
   a{color:var(--ink); text-decoration:none}
   .frame,.video .alt,.btn{display:none}
+  .rform,.rlead,.rmsg,.rtools,.resume:not(.open){display:none}
+  .resume{break-inside:auto; page-break-inside:auto}
+  .rpages img{break-before:page; page-break-before:always; box-shadow:none; border:0; margin:0; max-height:270mm; width:auto; max-width:100%}
   .ask .lead{font-size:9pt}
   .ask .alt{margin-top:1mm; font-size:9.5pt; color:var(--ink)}
   .print-only{display:block; font-size:9.5pt}

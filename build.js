@@ -485,6 +485,8 @@ function main() {
     formCss
   ].join('\n');
   const tplFormCandidate = fs.readFileSync(path.join(SRC_DIR, 'form-candidate.html'), 'utf8');
+  /* 鍵つき履歴書を開く処理（履歴書がある人のページにだけ埋め込みます） */
+  const resumeJs = fs.readFileSync(path.join(SRC_DIR, 'resume.js'), 'utf8').replace(/\s+$/, '');
 
   /* ご紹介終了の画面。存在しないURL（404）と、就職が決まった方のURLの両方で使います */
   const tplGone = fs.readFileSync(path.join(SRC_DIR, '404.html'), 'utf8');
@@ -552,6 +554,7 @@ function main() {
 
     const view = buildView(c, slug, logo);
     view.css = css;
+    view.resumeJs = resumeJs;
     view.status = status;
     /* SNS・LINEで共有したときの表示。
        1. assets/ogp/<slug>.jpg（インタビュー動画のサムネイル。横長）があれば、それを使います
@@ -573,6 +576,23 @@ function main() {
     view.ogDesc = [view.facts, '代表が一人ずつ面談した動画をご覧いただけます。'].filter(Boolean).join('。');
     /* 候補者IDとお名前が入った状態のフォーム。件名にもそのまま入ります */
     view.formHtml = render(tplFormCandidate, view);
+
+    /* 鍵つきの履歴書（tools/resume-lock.js で作ったもの）があれば、ページに「履歴書を見る」を出す。
+       中身はパスワードが無いと読めない暗号文です。決定した方の分はコピーしません。 */
+    const rPages = path.join(ASSET_DIR, 'resumes', slug + '.pages.bin');
+    const rPdf = path.join(ASSET_DIR, 'resumes', slug + '.pdf.bin');
+    view.resume = null;
+    if (status !== ST_CLOSED && fs.existsSync(rPages) && fs.existsSync(rPdf)) {
+      const v = Math.max(fs.statSync(rPages).size, 1) + '-' + fs.statSync(rPdf).size;
+      fs.copyFileSync(rPages, path.join(OUT_DIR, slug + '-r.bin'));
+      fs.copyFileSync(rPdf, path.join(OUT_DIR, slug + '-rp.bin'));
+      written.add(slug + '-r.bin'); written.add(slug + '-rp.bin');
+      view.resume = {
+        pages: `${slug}-r.bin?v=${v}`,
+        pdf: `${slug}-rp.bin?v=${v}`,
+        file: `履歴書_${id}_${view.displayName.replace(/[\\/:*?"<>|\s.]+/g, '')}.pdf`,
+      };
+    }
 
     if (status === ST_CLOSED) {
       /* 就職が決まった方。URLは生かしたまま、ご紹介終了の画面に差し替えます */
@@ -665,6 +685,12 @@ function main() {
   if (!IN_CI) fs.writeFileSync(SLUG_FILE, JSON.stringify(slugs, null, 2) + '\n', 'utf8');
 
   /* 孤児HTML（元データが消えたページ）の扱い */
+  /* 鍵つき履歴書は、決定した方・取り下げた方の分を毎回消す（ページから外れたものを残さない） */
+  for (const b of fs.readdirSync(OUT_DIR).filter(f => f.endsWith('.bin') && !written.has(f))) {
+    fs.unlinkSync(path.join(OUT_DIR, b));
+    if (!IN_CI) console.log(`  削除: docs/c/${b}`);
+  }
+
   const orphans = fs.readdirSync(OUT_DIR).filter(f => f.endsWith('.html') && !written.has(f));
   for (const o of orphans) {
     if (CLEAN || IN_CI) { fs.unlinkSync(path.join(OUT_DIR, o)); if (!IN_CI) console.log(`  削除: docs/c/${o}`); }

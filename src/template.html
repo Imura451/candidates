@@ -85,20 +85,44 @@
   </section>
   {{/comment}}
 
-  <!-- 5. 問い合わせ（src/form-candidate.html。候補者IDとお名前が入った状態で出ます） -->
+  <!-- 5. 履歴書（鍵つき。tools/resume-lock.js で作ったファイルがある人だけ出ます） -->
+  {{#resume}}
+  <section class="resume" id="resume">
+    <h2>履歴書<small>企業の方へ</small></h2>
+    <p class="rlead">ご本人の履歴書と、試験の合格証などをご覧いただけます。パスワードは弊社からお伝えしています。お持ちでない方は、下のフォームからお問い合わせください。</p>
+    <form class="rform" data-pages="{{pages}}" data-pdf="{{pdf}}" data-file="{{file}}" autocomplete="off">
+      <label for="rpass">パスワード</label>
+      <div class="rrow">
+        <input id="rpass" type="password" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <button type="submit">履歴書を見る</button>
+      </div>
+    </form>
+    <p class="rmsg" role="status" aria-live="polite"></p>
+    <div class="rview" hidden>
+      <p class="rtools"><button type="button" class="rsave">PDFで保存する</button><span>連絡先は伏せてあります。ご紹介の際に弊社からお伝えします。</span></p>
+      <div class="rpages"></div>
+    </div>
+  </section>
+  {{/resume}}
+
+  <!-- 6. 問い合わせ（src/form-candidate.html。候補者IDとお名前が入った状態で出ます） -->
 {{&formHtml}}
 
 </main>
 
 <footer>
   <div class="wrap">
-    詳しい経歴・資格をまとめた履歴書は、ご希望に応じてお送りします。<br>
+    {{#resume}}履歴書は、このページの「履歴書」からパスワードを入れてご覧いただけます。<br>{{/resume}}{{^resume}}詳しい経歴・資格をまとめた履歴書は、ご希望に応じてお送りします。<br>{{/resume}}
     {{company.corp}}／{{company.brand}}　<a class="site" href="{{company.site}}" target="_blank" rel="noopener noreferrer">会社サイトを見る</a>　<a class="site" href="https://imura451.github.io/jobs/">求職者の方へ：求人を見る</a><br>
     <span class="print-only">{{company.site}}</span>
     このページは自由にシェアしていただけます。SNS・メッセージアプリなどで、どんどん拡散してください。<br>
     候補者ID {{id}}　出力日 {{buildDate}}
   </div>
 </footer>
+
+{{#resume}}<script>
+{{&resumeJs}}
+</script>{{/resume}}
 
 </body>
 </html>
