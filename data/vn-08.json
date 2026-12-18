@@ -1,0 +1,47 @@
+{
+  "id": "vn-08",
+  "draft": false,
+  "status": "求職中",
+  "updated": "2026-12-18",
+  "basic": {
+    "displayName": "ナム P.",
+    "nationality": "ベトナム",
+    "countryCode": "VN",
+    "inJapan": false,
+    "age": 27,
+    "gender": "男性",
+    "location": "ベトナム・ハノイ"
+  },
+  "info": {
+    "desiredJob": "建設（土木）",
+    "residence": "育成就労・技能実習",
+    "fields": [
+      "建設"
+    ],
+    "visa": {
+      "value": "技能実習（建設・土木）での来日を希望",
+      "note": "技能実習は、今後は育成就労の制度に切り替わります。受け入れの制度と要件は、最新の情報を出入国在留管理庁でご確認ください"
+    },
+    "japanese": {
+      "value": "日本語は勉強中（試験はこれから）",
+      "note": ""
+    },
+    "japaneseCode": "",
+    "japanStay": "",
+    "experience": {
+      "value": "電気工事 約6年、重機の運転 約3年（ベトナム）",
+      "note": "一般住宅の電気工事（2017年7月〜2023年10月）のあと、2023年11月からはクレーン車とショベルカー（ユンボ）を運転しています。動画では水道工事の経験も話しています。ベトナムの運転免許（C）を持っています"
+    },
+    "workArea": "",
+    "availableFrom": ""
+  },
+  "video": {
+    "youtube": "https://youtu.be/Aux6xisdmbE",
+    "duration": "",
+    "topics": []
+  },
+  "comment": "ベトナムでの経験と実績を生かして、日本で長く働きたいという気持ちを持っています。\n資格を取って、家族も日本に呼び寄せたいと話していました。",
+  "photos": {
+    "face": ""
+  }
+}
