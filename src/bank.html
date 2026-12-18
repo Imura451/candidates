@@ -122,6 +122,37 @@
   {{/hasCards}}
 </section>
 
+<!-- 就職・転職が決まった方（data/ の "status": "決定" の方。名前と写真は出しません） -->
+{{#placed}}{{#_first}}
+<section class="wrap placed" id="placed">
+  <h2>就職が決まった方<small>{{placedCount}}名</small></h2>
+  <p class="lead">この人材バンクに掲載していた方のうち、就職・転職先が決まった方です。ご本人と受け入れ企業さまのため、お名前と写真は載せていません。</p>
+  <ul class="pgrid">
+{{/_first}}
+    <li><span class="flag">{{&flag}}</span><div><b>{{nationality}}</b><span>{{job}}</span>{{#residence}}<span>{{residence}}</span>{{/residence}}<em>{{when}}</em></div></li>
+{{#_last}}
+  </ul>
+</section>
+{{/_last}}{{/placed}}
+
+<!-- 掲載していない人材の相談窓口 -->
+<section class="wrap" id="request"><div class="request">
+  <div class="rq-l">
+    <h2>ご希望の人材をお探しします</h2>
+    <p class="rq-big">載っていない職種・国の方もお探しします。</p>
+    <p>
+      この一覧に載っているのは、いまご相談をいただいている方の一部です。
+      ご希望の職種、人数、時期、勤務地をお知らせいただければ、提携している送り出し機関のほか、代表のYouTubeチャンネルや知人からのご紹介など、いくつもの経路から、条件に合う方をお探しします。海外にいる方も、日本国内で転職を考えている方も対象です。
+      見つかった方は、面談の動画と履歴書をそろえてからご紹介します。
+    </p>
+    <p class="rq-note">費用は、ご提案とお見積りをご確認いただき、ご納得いただいてからのご依頼となります。在留資格の要件は、最新の情報を出入国在留管理庁でご確認ください。<a href="#scope">対応できる分野を見る →</a></p>
+  </div>
+  <div class="rq-r">
+    <a class="btn-big" href="#contact">希望の条件を伝える</a>
+    <p class="sml">お電話でも承ります　<a href="tel:09017284593">090-1728-4593</a></p>
+  </div>
+</div></section>
+
 <section class="wrap"><div class="ask">
   <h2>気になる方がいましたら、ご連絡ください</h2>
   <p>

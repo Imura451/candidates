@@ -1,8 +1,9 @@
 {
   "id": "vn-06",
   "draft": false,
-  "status": "求職中",
-  "updated": "2026-10-05",
+  "status": "決定",
+  "updated": "2026-12-18",
+  "decided": "2026-11",
   "basic": {
     "displayName": "ゴック V.",
     "nationality": "ベトナム",

@@ -1,8 +1,9 @@
 {
   "id": "ph-05",
   "draft": false,
-  "status": "求職中",
-  "updated": "2026-11-21",
+  "status": "決定",
+  "updated": "2026-12-18",
+  "decided": "2026-12",
   "basic": {
     "displayName": "カルビン A.",
     "nationality": "フィリピン",

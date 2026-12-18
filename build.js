@@ -516,6 +516,8 @@ function main() {
 
   const seen = new Map();
   const cards = [];
+  /* 就職・転職が決まった方。人材バンクの「就職が決まった方」欄に、名前と写真を出さずに並べます */
+  const placed = [];
   const written = new Set();
 
   for (const f of files) {
@@ -600,6 +602,19 @@ function main() {
       fs.writeFileSync(path.join(OUT_DIR, slug + '.html'), render(tplGone, goneView), 'utf8');
       written.add(slug + '.html');
       console.log(`  掲載終了: docs/c/${slug}.html  ← ${f}  (${view.displayName})`);
+      if (!view.draft) {
+        /* 決まった月。"decided": "2026-11" があればそれを、無ければ "updated" の月を使います */
+        const ym = /^(\d{4})-(\d{1,2})/.exec(s(c.decided) || s(c.updated));
+        if (!ym) warn(`${id}: 決まった月が分かりません。"decided": "2026-11" のように書いてください`);
+        placed.push({
+          sortKey: ym ? ym[1] + ym[2].padStart(2, '0') : '000000',
+          flag: view.flag,
+          nationality: s((c.basic || {}).nationality),
+          job: view.desiredJob || '',
+          residence: RES_CARD[view.residence] || view.residence || '',
+          when: ym ? `${ym[1]}年${Number(ym[2])}月に決定` : '決定',
+        });
+      }
       continue;
     }
 
@@ -776,6 +791,8 @@ function main() {
       cards: bankCards,
       count: bankCards.length,
       hasCards: bankCards.length > 0,
+      placed: placed.sort((a, b) => b.sortKey.localeCompare(a.sortKey)),
+      placedCount: placed.length,
       rows,
       residences: RESIDENCES,
       fields: FIELDS.join('／'),
