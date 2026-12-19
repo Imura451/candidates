@@ -1,0 +1,54 @@
+{
+  "id": "vn-09",
+  "draft": false,
+  "status": "求職中",
+  "updated": "2026-12-19",
+  "basic": {
+    "displayName": "トゥオン N.",
+    "nationality": "ベトナム",
+    "countryCode": "VN",
+    "inJapan": true,
+    "age": 23,
+    "gender": "女性",
+    "location": "日本・三重県伊勢市（在留中）"
+  },
+  "info": {
+    "desiredJob": "外食業",
+    "residence": "特定技能1号",
+    "fields": [
+      "外食業"
+    ],
+    "visa": {
+      "value": "特定技能1号（外食業）で就労中・転職を希望",
+      "note": "在留期限は2028年3月12日です。転職の際の手続きと要件は、最新の情報を出入国在留管理庁でご確認ください"
+    },
+    "japanese": {
+      "value": "JLPT N3 合格（2025年7月）",
+      "note": ""
+    },
+    "japaneseCode": "N3",
+    "japanStay": {
+      "value": "約3年10か月（2023年2月〜、現在も滞在中）",
+      "note": ""
+    },
+    "experience": {
+      "value": "外食 約10か月（日本）",
+      "note": "2023年2月から3年間、技能実習で電子機械部品の組立てをしました（技能検定 随時3級 電子機器組立て 実技試験に合格）。2026年3月から、特定技能1号として外食の仕事をしています"
+    },
+    "workArea": "",
+    "availableFrom": {
+      "value": "2027年2月ごろから",
+      "note": "本人の履歴書の記載です"
+    }
+  },
+  "video": {
+    "youtube": "https://youtu.be/OpcHkgUhmEU",
+    "duration": "",
+    "note": "この動画には2名が登場します。トゥオン N. さんとチャン V. さんです。",
+    "topics": []
+  },
+  "comment": "外食の特定技能で転職を希望している2名にインタビューしました。\n転職の理由はそれぞれですが、2名とも今後は特定技能2号の取得を目指し、日本で長く働くことを希望しています。",
+  "photos": {
+    "face": ""
+  }
+}
